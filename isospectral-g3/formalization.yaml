@@ -1,0 +1,209 @@
+version: "v0.4"
+
+project:
+  name: "Isospectral, non-isometric closed hyperbolic surfaces of genus three"
+  description: >-
+    Lean 4 formalization proving the existence of two closed orientable hyperbolic surfaces of
+    genus 3 whose self-adjoint nonnegative Laplacians have the same spectrum with identical
+    eigenspace multiplicities, yet which are not isometric (allowing orientation-reversing
+    isometries). Previously, closed hyperbolic isospectral non-isometric pairs were known in
+    genus 4 and every higher genus (Vigneras 1978/1980, Sunada 1985, Buser 1986/1992, Brooks and
+    Tse 1987), leaving genera 2 and 3 open; this formalization settles genus 3. The two surfaces
+    are degree-48 torsion-free covers of the compact (2,4,6) hyperbolic triangle orbifold,
+    constructed as quotients of a common finite Galois cover M = H/N by two almost-conjugate
+    subgroups K_1, K_2 of index 48 in Q = Delta/N. Isospectrality follows from Sunada's theorem
+    via a 48 x 48 binary intertwining matrix verified invertible modulo 53; non-isometry is proved
+    by showing that the first cover admits a double cover with no nontrivial element of |trace| < 10
+    (reduced via matrix-norm balancing and descent to a kernel-checked integer search over elements
+    with 2 ||g||^2 <= 1568), whereas the second deck group contains elements u, v with squared
+    traces 12, 12 and (tr uv)^2 = 64, preventing any PGL_2(R)-conjugation. Built on Mathlib and
+    TauCeti (qualified dependency in Challenge.lean) plus the shared library kejace/isospectral-core
+    (Solution-only), using only the standard axioms propext, Classical.choice, and Quot.sound.
+  license: "Apache-2.0"
+  authors:
+    - "Kristoffer Josefsson"
+  responsible_maintainers:
+    - "Kristoffer Josefsson"
+
+classification:
+  arxiv:
+    - "math.DG"
+    - "math.GT"
+    - "math.SP"
+  msc2020:
+    - "58J53"
+    - "30F35"
+    - "20H10"
+    - "58J50"
+
+sources:
+  - title: "Isospectral hyperbolic surfaces of genus three"
+    authors:
+      - "Kristoffer Josefsson"
+    contributors:
+      - name: "Kristoffer Josefsson"
+        role: "author"
+    id: "paper/isospectral_genus_three.tex (this repository)"
+    type: "original-proof"
+    location: "Theorem 1.2 (Sections 2-6)"
+    relationship: "other"
+    note: >-
+      First presentation of the genus-3 isospectral non-isometric pair of closed hyperbolic
+      surfaces, developed together with the companion manuscript paper/isospectral_genus_three.tex.
+      The formal proof establishes Theorem 1.2 via the conjugate (2,4,6) triangle group model in
+      TauCeti, kernel-checked short-element searches, a mod-53 Gassmann intertwiner, Sunada's
+      theorem for the self-adjoint Laplacian, and a PGL_2(R) isometry-lifting contradiction.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Riemannian coverings and isospectral manifolds"
+    authors:
+      - "Toshikazu Sunada"
+    id: "doi:10.2307/1971195"
+    type: "paper"
+    location: "Ann. of Math. 121 (1985), 169-186, Theorem 1"
+    relationship: "background"
+    note: "Sunada's transplantation criterion for isospectral quotients of a common Riemannian cover."
+    author_endorsement: "not-contacted"
+  - title: "Geometry and Spectra of Compact Riemann Surfaces"
+    authors:
+      - "Peter Buser"
+    id: "doi:10.1007/978-0-8176-4992-0"
+    type: "book"
+    location: "Progress in Mathematics 106, Birkhauser, 1992, Chapter 12 and p. 332"
+    relationship: "background"
+    note: "Treats isospectral hyperbolic surfaces of every genus >= 4 and explicitly leaves genus 3 open."
+    author_endorsement: "not-contacted"
+  - title: "Isospectral Riemann surfaces"
+    authors:
+      - "Peter Buser"
+    id: "doi:10.5802/aif.1054"
+    type: "paper"
+    location: "Ann. Inst. Fourier 36 (1986), no. 2, 167-192, Theorem 1.2"
+    relationship: "background"
+    note: "Constructs non-isometric isospectral closed hyperbolic surfaces in genus 5 and all genera >= 7."
+    author_endorsement: "not-contacted"
+  - title: "Isospectral surfaces of small genus"
+    authors:
+      - "Robert Brooks"
+      - "Richard Tse"
+    id: "doi:10.1017/S0027763000002518"
+    type: "paper"
+    location: "Nagoya Math. J. 107 (1987), 13-24; correction, 117 (1990), 227"
+    relationship: "background"
+    note: "Constructs non-isometric isospectral closed hyperbolic surfaces in genera 4 and 6."
+    author_endorsement: "not-contacted"
+  - title: "Varietes riemanniennes isospectrales et non isometriques"
+    authors:
+      - "Marie-France Vigneras"
+    id: "doi:10.2307/1971319"
+    type: "paper"
+    location: "Ann. of Math. 112 (1980), 21-32"
+    relationship: "background"
+    note: "First construction of non-isometric isospectral closed hyperbolic surfaces (via quaternion algebras)."
+    author_endorsement: "not-contacted"
+  - title: "Varietes riemanniennes isospectrales non isometriques"
+    authors:
+      - "Pierre Berard"
+    id: "https://www.numdam.org/item/SB_1988-1989__31__127_0"
+    type: "paper"
+    location: "Seminaire Bourbaki 1988-1989, expose 705, Asterisque 177-178 (1989), 127-154, Section IV and Section VIII, Problem 3"
+    relationship: "background"
+    note: "Poses the existence of isospectral non-isometric hyperbolic surfaces of genera 2 and 3 as open problems."
+    author_endorsement: "not-contacted"
+  - title: "The spectral geometry of hyperbolic and spherical manifolds: analogies and open problems"
+    authors:
+      - "Emilio A. Lauret"
+      - "Benjamin Linowitz"
+    id: "arXiv:2305.10950"
+    type: "paper"
+    location: "New York J. Math. 30 (2024), 682-721"
+    relationship: "background"
+    note: "Recent survey noting that no closed hyperbolic isospectral non-isometric pairs were known in genus 2 or 3."
+    author_endorsement: "not-contacted"
+
+related_formalizations: []
+
+status:
+  scope: "complete-core"
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "IsospectralG3Challenge.exists_isospectral_not_isometric_genus_three"
+      file: "Challenge.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-fable-5-2"
+        - "gpt-6-astra"
+        - "gemini-4-neon"
+      framework: "aimax / Lean 4.37"
+      tool_setup: "Lean 4 v4.37.0-rc1 with Mathlib, TauCeti (rev c1b405a572ca8a5533de0e2396d51c61330b9871), and kejace/isospectral-core (rev a2abf32e2e799dd96eb99cc7d08c6bc0f6965f9e)"
+      cost:
+        wall_time: "Multi-session research search, Lean formalization, and cross-family adversarial audit"
+        spend_usd: "subscription quota"
+        hardware: "Linux x86_64 workstation"
+      prompting_notes: >-
+        Challenge.lean depends only on Mathlib and TauCeti (qualified dependency), inlining
+        ClosedHyperbolicSurface, Isospectral, and Isometric directly; Solution.lean bridges
+        privately to IsospectralG3.Main and kejace/isospectral-core. The heavy double-cover search
+        (IsospectralG3/SearchD.lean) is kernel-checked via decide +kernel (~100 s, ~14 GB RAM).
+  spend_usd: "subscription quota"
+  notes: "Zero custom axioms, zero sorry outside Challenge.lean, zero native_decide."
+
+fidelity:
+  divergences: >-
+    IsospectralG3Challenge.exists_isospectral_not_isometric_genus_three formalizes Theorem 1.2 of
+    paper/isospectral_genus_three.tex verbatim: existence of two closed orientable smooth hyperbolic
+    surfaces of genus 3 (measured by TauCeti.surfaceGenus, i.e., half the first rational Betti
+    number, with b_1 = 6 proved via covolume 8*pi and Poincare duality in IsospectralG3/Genus.lean)
+    whose self-adjoint nonnegative Laplacians on L^2 have equal spectra and linearly equivalent
+    mu-eigenspaces for every real mu, and which admit no smooth Riemannian isometry (including
+    orientation-reversing diffeomorphisms). Challenge.lean relies on TauCeti as a qualified
+    dependency for Riemannian manifolds, the hyperbolic upper half-plane, the Sobolev/L^2 Laplacian,
+    homological orientation, and surfaceGenus; Solution.lean uses kejace/isospectral-core and
+    IsospectralG3. In the proof, Lean works directly on the conjugate (2,4,6) triangle group model
+    T = mdl.P.triangleGroup from TauCeti, verifies the packed 48 x 48 Gassmann intertwiner tabM
+    directly modulo 53, and derives the double-cover trace contradiction directly on the 2-point
+    fiber (IsospectralG3/NotConj.lean). Companion figures, the glued-polygon
+    description, the element counts of the searches, the sharpness of the bound 10, the geometric
+    descriptions of the double cover and the three geodesics, and Remark 6.5 in
+    paper/isospectral_genus_three.tex are expository and not part of the formalization.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Kristoffer Josefsson"
+    - "gpt-6-astra (cross-family adversarial paper-vs-Lean audit and Palomar editorial dry-run)"
+  notes: >-
+    Verified Challenge.lean and Solution.lean build cleanly under Lean 4 v4.37.0-rc1 with axioms
+    strictly [propext, Classical.choice, Quot.sound], zero sorry in Solution.lean and library,
+    zero native_decide, and leading module headers across all 21 Lean files. Exported
+    Challenge/Solution passed lake comparator (compare_statements, check_axioms, and Lean default
+    kernel all accepted), con-ron --verified, and nanoda_bin. Independent
+    cross-family adversarial audit and offline Palomar editorial dry-run (gpt-6-astra) returned
+    neutral with zero material findings. Kristoffer Josefsson, the author, read the paper and
+    requested the changes of 30 and 31 December 2026.
+
+alignment:
+  namespace: "IsospectralG3Challenge"
+  statements:
+    - source: "Theorem 1.2 (Existence of two isospectral, non-isometric closed orientable hyperbolic surfaces of genus 3)"
+      lean: "IsospectralG3Challenge.exists_isospectral_not_isometric_genus_three"
+      module: "Challenge"
+      status: "proved"
+      note: "Discharged in Solution.lean via IsospectralG3.exists_isospectral_not_isometric_genus_three."
+
+acknowledgements: "Built with Lean 4 (v4.37.0-rc1), Mathlib, TauCeti, and Palomar Registry tooling."

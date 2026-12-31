@@ -1,0 +1,5 @@
+module
+
+import IsospectralG3.Main
+#check @IsospectralG3.exists_isospectral_not_isometric_genus_three
+#print axioms IsospectralG3.exists_isospectral_not_isometric_genus_three

@@ -1,0 +1,759 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,upref,booktabs,array}
+\usepackage{mathtools,microtype,enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{xcolor,tikz}
+\usetikzlibrary{cd}
+\definecolor{linknavy}{RGB}{30,58,95}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+\urlstyle{same}
+\hypersetup{pdftitle={Isospectral hyperbolic surfaces of genus three},
+  pdfsubject={Isospectral nonisometric closed hyperbolic surfaces},
+  pdfkeywords={isospectral surfaces, hyperbolic surfaces, triangle groups, Sunada's theorem, length spectrum}}
+\input{figures/figstyle}
+\IfFileExists{gitrev.tex}{\input{gitrev.tex}}{\def\gitrev{unknown}}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+\numberwithin{equation}{section}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\T}{\mathsf{T}}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\arccosh}{arccosh}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+
+\title{Isospectral hyperbolic surfaces of genus three}
+\author{Kristoffer Josefsson}
+\date{30 December 2026\\ {\small commit \gitrev}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can two closed hyperbolic surfaces of small genus have the same Laplace spectrum without being
+isometric? Examples are known in genus $4$ and in every higher genus. We construct a pair in
+genus $3$, so that genus $2$ is the only genus for which the question remains. The two surfaces are
+covers of degree $48$ of the triangle orbifold of type $(2,4,6)$, and each is glued from twelve
+regular quadrilaterals with angles $\pi/3$. They are isospectral by Sunada's theorem. They are
+distinguished by an elementary property of their fundamental groups: the first surface has a double
+cover without closed geodesics shorter than $2\arccosh5$, and the second surface has no such double
+cover. The reason is a pair of pants in the second surface with three short boundary geodesics,
+which no double cover can unwrap simultaneously.
+
+\medskip
+\noindent\textbf{MSC 2020:} 58J53 (Primary); 30F35, 20H10, 68V20 (Secondary).\\
+\noindent\textbf{Keywords:} isospectral surfaces, hyperbolic surfaces, triangle groups, Sunada's
+theorem, length spectrum.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+\begin{definition}\label{def:basic}
+A \emph{closed hyperbolic surface} is a compact connected smooth surface with a smooth Riemannian
+metric which is covered by the hyperbolic plane through a local isometry. The \emph{genus} of a
+closed orientable surface is half its first rational Betti number. Two closed Riemannian manifolds
+are \emph{isospectral} if their (nonnegative) Laplacians have the same spectrum with the same
+eigenspace multiplicities. They are \emph{isometric} if there is a diffeomorphism between them
+which preserves the metrics; it may reverse the orientation.
+\end{definition}
+
+These are the standard notions. Nonisometric isospectral hyperbolic surfaces were first constructed
+by Vign\'eras~\cite{Vi78,Vi}, from quaternion algebras, and Sunada's method~\cite{Su} made many more
+examples available. How small the genus of such surfaces can be is an old question. The genus of a
+closed orientable hyperbolic surface is at least $2$. Buser~\cite[Theorem~1.2]{Bu86} obtained
+genus $5$ and every genus from $7$ on, and Brooks and Tse~\cite{BT} obtained genus $4$ and $6$.
+Buser's book~\cite[Chapter~12]{Bu} treats every genus from $4$ on, conjectures that there are no
+examples of genus $2$, and leaves genus $3$ open~\cite[p.~332]{Bu}.
+B\'erard~\cite[Section~IV and Section~VIII, Problem~3]{Be} also asks for examples of genus $2$ and $3$, and the
+survey of Lauret and Linowitz~\cite{LL} records that none are known. Here we settle genus $3$.
+
+\begin{theorem}\label{thm:main}
+There are two closed orientable hyperbolic surfaces $X_1$ and $X_2$ of genus $3$ which are
+isospectral and not isometric.
+\end{theorem}
+
+Since isometries may reverse the orientation, $X_1$ is not isometric to the mirror image of $X_2$
+either.
+
+\paragraph{The surfaces.}
+The group $\Delta$ of orientation-preserving symmetries of the tessellation of the hyperbolic plane by
+triangles with angles $\pi/2$, $\pi/4$, $\pi/6$ acts on two sets of $48$ elements, through the
+permutations of Table~\ref{tab:perms}. The surfaces $X_1$ and $X_2$ are the quotients of the
+hyperbolic plane by the stabilizers of a point in the two actions. Figure~\ref{fig:surfaces} shows
+them as polygons with glued sides.
+
+\paragraph{Outline of the proof.}
+The proof has three parts.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt,topsep=3pt]
+\item In both actions the nontrivial elements of $\Delta$ which fix a point of the hyperbolic plane
+move every one of the $48$ elements. So the quotients are smooth closed surfaces, and the area
+formula gives their genus (Section~\ref{sec:covers}).
+\item Every element of $\Delta$ fixes equally many elements in the two actions. By Sunada's theorem
+the surfaces are isospectral (Section~\ref{sec:sunada}).
+\item The group $\pi_1(X_1)$ has a subgroup of index $2$ in which every nontrivial element has a trace
+of absolute value at least $10$. In $\pi_1(X_2)$ there are elements $u$ and $v$ such that $u$, $v$ and
+$uv$ have traces $\pm2\sqrt3$, $\pm2\sqrt3$ and $\pm8$, and every subgroup of index $2$ contains at
+least one of the three. An isometry would lift to the hyperbolic plane and conjugate one fundamental
+group into the other, preserving traces up to sign, which is impossible (Section~\ref{sec:noniso}).
+\end{enumerate}
+The only lengthy step is the statement about the subgroup of index $2$, since it concerns infinitely
+many elements. In Section~\ref{sec:short} we reduce it to finitely many elements, by an argument on
+the norms of matrices, and the remaining check uses only integers.
+
+\paragraph{Formal verification.}
+Theorem~\ref{thm:main} and its proof in Sections~\ref{sec:group}--\ref{sec:noniso} have been
+verified in Lean~4,\footnote{Companion Lean~4 formalization at GitHub
+(\href{https://github.com/kejace/isospectral}{kejace/isospectral}), with a supporting library
+(\href{https://github.com/kejace/isospectral-core}{kejace/isospectral-core}).}
+on top of the libraries Mathlib~\cite{Ma} and TauCeti~\cite{TC}. The verification uses only the
+standard foundational axioms (propositional extensionality, classical choice and quotient soundness),
+with no unproved placeholders and no trusted external evaluation. The figures, the
+description of the surfaces as glued polygons in Section~\ref{sec:covers}, the numbers of elements
+found in the searches and the fact that the bound of Proposition~\ref{prop:long} is attained, the
+geometric descriptions of the double cover and of the three geodesics in Section~\ref{sec:noniso},
+and Remark~\ref{rem:more} are not part of the formalization, and the proof of
+Theorem~\ref{thm:main} does not use them.
+
+\paragraph{Relation to earlier work.}
+The isospectral surfaces of genus two and three of Barden and Kang~\cite{BK} have variable curvature.
+Brooks and Tse~\cite{BT} also describe a pair of genus $3$; as they point out, its members are
+isometric if the curvature is constant.
+
+\section{The triangle group}\label{sec:group}
+
+\subsection{Generators}
+
+Let $x$ and $y$ be the elements
+\[
+x=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+y=\frac12\begin{pmatrix}\sqrt2&1+\sqrt3\\1-\sqrt3&\sqrt2\end{pmatrix}
+\]
+of $\SL_2(\R)$, and let $G$ be the group which they generate. A computation gives
+\[
+x^2=y^4=(xy)^6=-1,\qquad \tr x=0,\quad \tr y=\sqrt2,\quad \tr xy=-\sqrt3 .
+\]
+The image $\Delta$ of $G$ in $\PSL_2(\R)$ acts on the hyperbolic plane $\HH$.
+
+\begin{proposition}\label{prop:triangle}
+$\Delta$ is conjugate in $\PGL_2(\R)$ to the group of orientation-preserving elements in the group
+generated by the reflections in the sides of a hyperbolic triangle with angles
+$\pi/2$, $\pi/4$, $\pi/6$. It is discrete, $\HH/\Delta$ is compact of area $\pi/6$, and
+\[
+\Delta=\langle x,y\mid x^2,\ y^4,\ (xy)^6\rangle .
+\]
+\end{proposition}
+
+\begin{proof}
+Take a triangle with these angles. The corresponding group is discrete with compact quotient, it is
+generated by rotations about two vertices with the stated relations, and the quotient has twice the
+area of the triangle, that is,
+\[
+2\pi\Bigl(1-\frac12-\frac14-\frac16\Bigr)=\frac\pi6 .
+\]
+These are standard facts about hyperbolic triangle groups~\cite[Section~10.6]{Bea}. With suitable signs, the two rotations are
+represented by matrices $X,Y$ of determinant $1$ with
+\[
+\tr X=0,\qquad \tr Y=\sqrt2,\qquad \tr XY=-\sqrt3 .
+\]
+It remains to see that such a pair is conjugate to $(x,y)$ in $\GL_2(\R)$. By the three trace
+conditions, the matrix
+\[
+W=Y-\frac{\sqrt2}2+\frac{1-\sqrt3}2\,X
+\]
+has determinant $0$. Let $e\ne0$ be a vector with $We=0$. Since $X^2=-1$, the matrix $X$ has no real
+eigenvectors, so $e$ and $-Xe$ form a basis. In this basis $X$ has the
+matrix $x$. The first column of the matrix of $Y$ is given by $We=0$, and the second one then follows
+from the values of $\tr Y$ and $\tr XY$, so $Y$ has the matrix $y$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[c]{.53\textwidth}\centering\input{figures/fig_tiling}\end{minipage}\hfill
+\begin{minipage}[c]{.44\textwidth}\centering\input{figures/fig_zoom}\end{minipage}
+\caption{Left: the hyperbolic plane tessellated by triangles with angles $\pi/2$, $\pi/4$, $\pi/6$, in
+the disc model. $\Delta$ consists of the symmetries which preserve the orientation and hence the
+shading. The marked points are centres of rotations in $\Delta$ of orders $2$, $4$ and $6$. Right: the
+two marked triangles form a fundamental domain $D$ of $\Delta$. The rotation $x$ of order $2$ carries
+$D$ across its outer side, and the four images of $D$ under the powers of $y$ form a regular
+quadrilateral with angles $\pi/3$.}\label{fig:tiling}
+\end{figure}
+
+Figure~\ref{fig:tiling} shows the tessellation and a fundamental domain $D$ of $\Delta$ which we shall
+use to draw the surfaces.
+
+\subsection{Integral coordinates}
+
+Put
+\[
+\sigma=\begin{pmatrix}0&1\\1&0\end{pmatrix},\qquad
+\tau=\begin{pmatrix}1&0\\0&-1\end{pmatrix},
+\]
+and write a matrix as $g=a+bx+c\sigma+d\tau$. Then
+\begin{equation}\label{eq:coords}
+\det g=a^2+b^2-c^2-d^2,\qquad \tr g=2a,\qquad \norm g^2=2(a^2+b^2+c^2+d^2),
+\end{equation}
+where $\norm g^2$ is the sum of the squares of the entries. If $\det g=1$, then
+$\norm g^2=2\cosh d(i,gi)$, so the norm measures how far $g$ moves the point $i$.
+
+\begin{lemma}\label{lem:coords}
+For every $g\in G$ there are integers $p,q,r,s$ such that $2(a,b,c,d)$ is one of
+\[
+(p,\sqrt6q,\sqrt2r,\sqrt3s),\quad(\sqrt2p,\sqrt3q,r,\sqrt6s),\quad
+(\sqrt3p,\sqrt2q,\sqrt6r,s),\quad(\sqrt6p,q,\sqrt3r,\sqrt2s).
+\]
+In particular $(\tr g)^2$ is an integer. For every $C$ there are only finitely many $g\in G$ with
+$\norm g\le C$.
+\end{lemma}
+
+\begin{proof}
+The identity has the coordinates $p=2$, $q=r=s=0$ of the first type. We show that right multiplication
+by $x$ and by $y$ preserves the set of matrices of the four types and of determinant $1$. This is
+enough, because $x^{-1}=x^3$ and $y^{-1}=y^7$.
+
+Since $\sigma x=-\tau$ and $\tau x=\sigma$, right multiplication by $x$ is
+\[
+(a,b,c,d)\longmapsto(-b,\,a,\,d,\,-c).
+\]
+It exchanges the first type with the fourth and the second with the third. Next,
+$y=\frac12(\sqrt2+\sqrt3\,x+\sigma)$, and right multiplication by $y$ is
+\[
+(a,b,c,d)\longmapsto\tfrac12\bigl(\sqrt2a-\sqrt3b+c,\ \sqrt2b+\sqrt3a+d,\
+\sqrt2c+\sqrt3d+a,\ \sqrt2d-\sqrt3c+b\bigr).
+\]
+If $g$ is of the first type, then $gy$ is of the second type with the coordinates
+\[
+\frac{p-3q+r}2,\qquad\frac{p+2q+s}2,\qquad\frac{p+2r+3s}2,\qquad\frac{q-r+s}2 .
+\]
+These are integers if $p+s$ and $p+q+r$ are even. The condition $\det g=1$ reads
+\[
+p^2+6q^2-2r^2-3s^2=4,
+\]
+so $p\equiv s$ modulo $2$. If $p$ and $s$ are even, then $6q^2-2r^2$ is divisible by $4$, and $q+r$ is
+even. If $p$ and $s$ are odd, then $p^2-3s^2\equiv-2$ modulo $8$, hence $3q^2-r^2\equiv3$ modulo $4$,
+and $q+r$ is odd. In both cases $p+q+r$ is even. The other three types are treated in the same way;
+right multiplication by $y$ exchanges the first type with the second and the third with the fourth.
+
+The square of $\tr g=2a$ is $p^2$, $2p^2$, $3p^2$ or $6p^2$. Finally, by~\eqref{eq:coords},
+$2\norm g^2$ is a positive definite quadratic form with integral coefficients in $p,q,r,s$ for each of
+the four types, so it takes values below a given bound only finitely often.
+\end{proof}
+
+\section{The two surfaces}\label{sec:covers}
+
+\begin{table}[t]
+\centering\footnotesize
+\setlength{\tabcolsep}{2.7pt}
+\begin{tabular}{@{}ll@{\quad}*{24}{r}@{}}
+\toprule
+$\Omega_1$&$x$&1&0&4&6&2&8&3&11&5&14&15&7&18&19&9&10&22&23&12&13&27&29&16&17\\
+&&31&33&30&20&37&21&26&24&41&25&42&38&43&28&35&46&47&32&34&36&45&44&39&40\\
+&$y$&2&3&5&7&6&9&10&12&13&0&16&17&1&20&19&21&4&24&25&26&28&30&31&18\\
+&&32&34&35&36&8&38&39&40&11&27&23&14&44&41&45&15&46&47&29&37&33&42&22&43\\
+\midrule
+$\Omega_2$&$x$&1&0&4&6&2&8&3&11&5&14&15&7&18&19&9&10&22&23&12&13&24&28&16&17\\
+&&20&31&33&35&21&37&39&25&41&26&36&27&34&29&45&30&46&32&43&42&47&38&40&44\\
+&$y$&2&3&5&7&6&9&10&12&13&0&16&17&1&20&19&21&4&24&25&26&27&29&28&18\\
+&&30&32&34&8&36&38&11&40&23&42&14&37&43&44&15&35&33&46&31&22&39&41&47&45\\
+\bottomrule
+\end{tabular}
+\caption{The actions on $\Omega_1$ and $\Omega_2$. For each generator the first row lists the images
+of $0,\dots,23$ and the second row those of $24,\dots,47$. The group acts from the right, so a word
+is read from left to right: $\omega\cdot xy=(\omega\cdot x)\cdot y$.}\label{tab:perms}
+\end{table}
+
+\begin{definition}\label{def:sheets}
+Let $\Omega_1$ and $\Omega_2$ be two copies of the set $\{0,1,\dots,47\}$, whose elements we call
+\emph{sheets}, with the permutations $x$ and $y$ of Table~\ref{tab:perms}. Let
+$\Gamma_1\subset\Delta$ be the stabilizer of the sheet $0\in\Omega_1$ and $\Gamma_2\subset\Delta$ the
+stabilizer of the sheet $22\in\Omega_2$, and put
+\[
+X_1=\HH/\Gamma_1,\qquad X_2=\HH/\Gamma_2 .
+\]
+\end{definition}
+
+In both halves of the table $x$ is an involution, $y^4$ is trivial and $(xy)^6$ is trivial. By the
+presentation in Proposition~\ref{prop:triangle}, the table therefore defines right actions of $\Delta$
+on $\Omega_1$ and $\Omega_2$, and $G$ acts through $\Delta$. Both actions are transitive, so
+$\Gamma_1$ and $\Gamma_2$ have index $48$ in $\Delta$, and another choice of the sheet gives an
+isometric surface.
+
+\begin{proposition}\label{prop:free}
+If $g\in G$ fixes a sheet of $\Omega_1$ or of $\Omega_2$, then $g=\pm1$ or $(\tr g)^2\ge5$.
+\end{proposition}
+
+The proof is given in Section~\ref{sec:short}. A matrix in $\SL_2(\R)$ which fixes a point of $\HH$
+satisfies $(\tr g)^2\le4$, so $\Gamma_1$ and $\Gamma_2$ act freely on $\HH$.
+
+\begin{proposition}\label{prop:genus}
+$X_1$ and $X_2$ are closed orientable hyperbolic surfaces of genus $3$.
+\end{proposition}
+
+\begin{proof}
+The group $\Gamma_i$ is discrete and acts freely by orientation-preserving isometries, so $X_i$ is an
+orientable hyperbolic surface. It is compact, because $\Gamma_i$ has finite index in $\Delta$ and
+$\HH/\Delta$ is compact. Its area is
+\[
+48\cdot\frac\pi6=8\pi ,
+\]
+and the area of a closed orientable hyperbolic surface of genus $g$ is $4\pi(g-1)$. Hence $g=3$.
+\end{proof}
+
+\paragraph{The surfaces as glued polygons.}
+Let $D$ be the fundamental domain of $\Delta$ in Figure~\ref{fig:tiling}, and let $\omega$ be the sheet
+whose stabilizer is $\Gamma_i$. We give the tile $gD$ the label $\omega\cdot g$. Two tiles have the
+same label exactly when an element of $\Gamma_i$ carries one to the other, so $X_i$ consists of $48$
+tiles, one for each sheet. The tile with label $\omega'$ has the tiles $\omega'\cdot y^{\pm1}$ next to
+it in its quadrilateral, and the tile $\omega'\cdot x$ across its outer side. Thus $X_i$ is glued from
+$12$ regular quadrilaterals, one for each cycle of $y$. Six of them meet at each vertex, since the
+cycles of $xy$ have length $6$. There are $8$ vertices and $24$ edges, and
+\[
+8-24+12=-4
+\]
+is indeed the Euler characteristic of a surface of genus $3$. Figure~\ref{fig:surfaces} shows the
+quadrilaterals of each surface, laid out in the plane, and the sides which remain to be glued.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{.495\textwidth}\centering\input{figures/fig_X1}
+
+\smallskip
+$X_1$\end{minipage}\hfill
+\begin{minipage}[t]{.495\textwidth}\centering\input{figures/fig_X2}
+
+\smallskip
+$X_2$\end{minipage}
+\caption{The two surfaces. Each polygon consists of $12$ quadrilaterals, divided into the $48$ tiles
+with their labels from Table~\ref{tab:perms}. The number outside the polygon is the label of the tile
+to whose outer side the side is glued: the side of the tile $\omega$ is glued to the side of
+$\omega\cdot x$, compatibly with the orientation.}\label{fig:surfaces}
+\end{figure}
+
+\section{The surfaces are isospectral}\label{sec:sunada}
+
+\begin{definition}\label{def:almost}
+Two subgroups $K_1$ and $K_2$ of a finite group $Q$ are \emph{almost conjugate} if every conjugacy
+class of $Q$ meets them in the same number of elements. Equivalently, every element of $Q$ fixes
+equally many cosets of $K_1$ and of $K_2$.
+\end{definition}
+
+The condition comes from number theory, where it goes back to Gassmann and describes number fields with
+the same zeta function. Sunada~\cite[Theorem~1]{Su} carried it over to Riemannian coverings. Such
+subgroups are also called Gassmann equivalent~\cite[Section~11.1]{Bu}.
+
+\begin{theorem}[Sunada~{\cite[Theorem~1]{Su}}; see also~{\cite[Theorem~11.1.2]{Bu}}]\label{thm:sunada}
+Let a finite group $Q$ act by isometries on a closed Riemannian manifold $M$, and let $K_1$ and $K_2$
+be almost conjugate subgroups of $Q$ which act freely on $M$. Then $M/K_1$ and $M/K_2$ are isospectral.
+\end{theorem}
+
+Sunada states the theorem for groups $Q$ which act freely. His proof compares the functions on $M$
+which are invariant under $K_1$ and under $K_2$, so only these two subgroups have to act freely. We
+need this generality, because the group $Q$ below has elements with fixed points.
+
+\begin{proposition}\label{prop:gassmann}
+Every element of $\Delta$ fixes equally many sheets of $\Omega_1$ and of $\Omega_2$.
+\end{proposition}
+
+\begin{proof}
+Let $\Delta$ act on $\Omega_1\times\Omega_2$ by
+$(\omega,\omega')\cdot g=(\omega\cdot g,\omega'\cdot g)$, and put
+\[
+J=\{0,\,4,\,10,\,11,\,15,\,21,\,33,\,37,\,39,\,40\}\subset\Omega_2 .
+\]
+Let $M$ be the matrix with rows indexed by $\Omega_1$ and columns by $\Omega_2$ whose entry
+$M_{\omega,\omega'}$ is $1$ if $(\omega,\omega')$ lies in the orbit of $(0,j)$ for some $j\in J$, and
+$0$ otherwise. By construction
+\begin{equation}\label{eq:invariance}
+M_{\omega\cdot g,\,\omega'\cdot g}=M_{\omega,\omega'}\qquad\text{for all }g\in\Delta .
+\end{equation}
+The set $J$ is chosen such that $M$ is invertible; it is already invertible modulo the prime $53$. Let
+$P_1(g)$ and $P_2(g)$ be the permutation matrices of $g$ on the two sets. Then~\eqref{eq:invariance}
+says that
+\[
+P_1(g)\,M=M\,P_2(g),
+\]
+so $P_1(g)$ and $P_2(g)$ are conjugate and have the same trace. The traces are the numbers of fixed
+sheets.
+\end{proof}
+
+\begin{proposition}\label{prop:isospectral}
+$X_1$ and $X_2$ are isospectral.
+\end{proposition}
+
+\begin{proof}
+Let $N\subset\Delta$ be the subgroup of the elements which fix all sheets of $\Omega_1$ and of
+$\Omega_2$. It is normal of finite index and contained in $\Gamma_1$, so it acts freely on $\HH$, and
+$\widetilde X=\HH/N$ is a closed hyperbolic surface on which the finite group $Q=\Delta/N$ acts by
+isometries. The subgroups $K_i=\Gamma_i/N$ of $Q$ act freely on $\widetilde X$ with quotients
+$\widetilde X/K_i=X_i$:
+\[
+\begin{tikzcd}[column sep=large,row sep=small]
+&\widetilde X\arrow[dl,"K_1"']\arrow[dr,"K_2"]\arrow[dd,"Q"]&\\
+X_1\arrow[dr,"48"']&&X_2\arrow[dl,"48"]\\
+&\HH/\Delta&
+\end{tikzcd}
+\]
+Here $48$ is the number of sheets. The action of $Q$ on $\Omega_i$ is transitive, and $K_i$ is the
+stabilizer of a sheet, so $\Omega_i$ is the set of cosets of $K_i$ in $Q$. By
+Proposition~\ref{prop:gassmann} every element of $Q$ fixes equally many cosets of $K_1$ and of $K_2$.
+Thus $K_1$ and $K_2$ are almost conjugate, and Theorem~\ref{thm:sunada} applies with $M=\widetilde X$.
+\end{proof}
+
+\section{Short elements which fix a sheet}\label{sec:short}
+
+In this section $\Omega$ is a finite set on which $G$ acts from the right through $\Delta$. We want to
+show that no elements of $G$ with small trace fix a point of $\Omega$, apart from $\pm1$. Since a
+bound on the trace does not by itself restrict to finitely many elements of $G$, we first show that it
+is enough to consider elements of bounded norm. We use that $\norm{gh}\le\norm g\,\norm h$, and that
+$\norm{g^{-1}}=\norm g$ when $\det g=1$.
+
+The first lemma says that a matrix whose norm cannot be lowered by one of four steps is small. The
+second says that every matrix has a conjugate whose norm is controlled by its trace.
+
+\begin{lemma}\label{lem:descent}
+Let $g\in\SL_2(\R)$, and suppose that $\norm g\le\norm{gs}$ for $s=y,\ y^3,\ xy,\ xy^3$. Then
+$\norm g^4\le8$.
+\end{lemma}
+
+\begin{proof}
+Write
+\[
+g^\T g=\begin{pmatrix}\frac{t+u}2&w\\[2pt]w&\frac{t-u}2\end{pmatrix},\qquad t=\norm g^2 .
+\]
+Since $\det g^\T g=1$, we have
+\begin{equation}\label{eq:tuw}
+t^2=4+u^2+4w^2 .
+\end{equation}
+For every $s$ we have $\norm{gs}^2=\tr(g^\T g\,ss^\T)$. A computation gives
+\[
+yy^\T=\frac12\begin{pmatrix}3+\sqrt3&\sqrt2\\\sqrt2&3-\sqrt3\end{pmatrix},
+\]
+and for $s=y^3$ the off-diagonal entries change their sign, while passing from $s$ to $xs$ exchanges
+the diagonal entries and changes the sign of the others. Therefore
+\[
+\norm{gs}^2=\frac12\bigl(3t\pm\sqrt3\,u\pm2\sqrt2\,w\bigr),
+\]
+and the four choices of $s$ give the four choices of the signs. The hypothesis says that all four
+numbers are at least $t$, that is,
+\[
+\sqrt3\,\abs u+2\sqrt2\,\abs w\le t .
+\]
+We square this inequality, omit the mixed term on the left, and use~\eqref{eq:tuw}:
+\[
+3u^2+8w^2\le t^2=4+u^2+4w^2 .
+\]
+Hence $2u^2+4w^2\le4$. So $u^2+4w^2\le4$, and~\eqref{eq:tuw} gives $t^2\le8$.
+\end{proof}
+
+\begin{lemma}\label{lem:balance}
+Every $g\in\SL_2(\R)$ has a conjugate $k^{-1}gk$, with $k\in\SL_2(\R)$, such that
+\[
+\norm{k^{-1}gk}^2\le\max\bigl((\tr g)^2-1,\,2\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $g=\bigl(\begin{smallmatrix}a&b\\c&d\end{smallmatrix}\bigr)$. Since $ad=1+bc$,
+\begin{equation}\label{eq:normtrace}
+\norm g^2=(a+d)^2-2ad+b^2+c^2=(\tr g)^2-2+(b-c)^2 ,
+\end{equation}
+so we have to make $b-c$ small. Conjugation by a diagonal matrix in $\SL_2(\R)$ replaces $(b,c)$ by
+$(\lambda b,\lambda^{-1}c)$ for any $\lambda>0$ that we like and leaves $a$ and $d$ unchanged.
+
+\textbf{Case $bc>0$.} We choose $\lambda$ such that the two new entries are equal, and
+$\norm{k^{-1}gk}^2=(\tr g)^2-2$.
+
+\textbf{Case $bc=0$.} One of the two entries is $0$, and we choose $\lambda$ such that the other has
+absolute value at most $1$. Then $\norm{k^{-1}gk}^2\le(\tr g)^2-1$.
+
+\textbf{Case $bc<0$.} Then $c\ne0$, and conjugation by an upper triangular unipotent matrix makes the
+two diagonal entries equal. It does not change $c$. If the new $b$ satisfies $bc\ge0$, we are in one of
+the first two cases. Otherwise we choose $\lambda$ such that $b=-c$. Then $a=d$ and
+$a^2+b^2=ad-bc=1$, so $\norm{k^{-1}gk}^2=2a^2+2b^2=2$.
+\end{proof}
+
+\begin{proposition}\label{prop:short}
+Let $T\ge4$ be an integer. Suppose that every $g\in G$ with $\norm g^2\le8(T-2)$ which fixes a point of
+$\Omega$ satisfies $g=\pm1$ or $(\tr g)^2\ge T$. Then the same holds for every $g\in G$ which fixes a
+point of $\Omega$.
+\end{proposition}
+
+\begin{proof}
+Let $g\in G$ fix a point of $\Omega$, and suppose that $(\tr g)^2<T$. We show that $g=\pm1$.
+
+\textbf{Step~1: a short conjugate in $\SL_2(\R)$.} By Lemma~\ref{lem:coords} $(\tr g)^2$ is an integer,
+so $(\tr g)^2\le T-1$. Lemma~\ref{lem:balance} gives $k\in\SL_2(\R)$ with
+\[
+\norm{k^{-1}gk}^2\le T-2 .
+\]
+
+\textbf{Step~2: an approximation of $k$ in $G$.} By the finiteness statement of
+Lemma~\ref{lem:coords}, the function $h\mapsto\norm{k^{-1}h}$ attains its minimum on $G$. Let $h$ be an
+element where it does, and put $r=k^{-1}h$. Then $\norm r\le\norm{rs}$ for all $s\in G$, and
+Lemma~\ref{lem:descent} gives $\norm r^4\le8$.
+
+\textbf{Step~3: a short conjugate in $G$.} We have $h^{-1}gh=r^{-1}(k^{-1}gk)r$, and therefore
+\[
+\norm{h^{-1}gh}^2\le\norm r^4\,\norm{k^{-1}gk}^2\le8(T-2).
+\]
+The element $h^{-1}gh$ of $G$ fixes a point of $\Omega$ and has the same trace as $g$. By hypothesis it
+is $\pm1$, and so $g=\pm1$.
+\end{proof}
+
+\paragraph{The finite search.}
+For given $T$ the hypothesis of Proposition~\ref{prop:short} is a statement about finitely many
+elements. They can be listed without gaps as follows. Two elements $g$ and $gx$ have the same norm. We
+join $g$ to $gs$ for $s=y,y^3,xy,xy^3$. By Lemma~\ref{lem:descent}, every $g$ with $\norm g^4>8$ has a
+neighbour of smaller norm, and the coordinates of Lemma~\ref{lem:coords} show that the elements with
+$\norm g^4\le8$ are only $\pm1$ and $\pm x$. Being neighbours is a symmetric
+relation up to sign and up to right multiplication by $x$, since $y^{-1}=-y^3$ and $x^{-1}=-x$. So a
+search which starts at $1$ and moves to neighbours of larger norm, up to the bound, meets every element
+of norm at most the bound, up to sign and up to right multiplication by $x$. For each element $g$ which
+it meets, both $g$ and $gx$ are tested. In fact, every element other than $\pm1$ and $\pm x$ has a strictly shorter
+neighbour of least norm, so in the search from $1$ it is enough to expand a neighbour $c$ of $g$ only
+when $g$ attains the least norm among the neighbours of $c$. The search is carried out with the
+integers $p,q,r,s$ of Lemma~\ref{lem:coords} and with the permutation of $\Omega$ belonging to each
+element. Figure~\ref{fig:search} shows the smallest of the searches which we need.
+
+\begin{figure}[t]
+\centering
+\input{figures/fig_search}
+\caption{The search with the bound $\norm g^2\le24$, used for Proposition~\ref{prop:free}. The dots are
+the points $gi$. Since $\norm g^2=2\cosh d(i,gi)$, the bound is a disc around $i$, which is the point
+in the centre. Each $gi$ is joined to a neighbour $gsi$ of least norm, and every path leads to the
+centre. The disc contains $67$ points. The grey lines are the sides of the
+quadrilaterals of Figure~\ref{fig:tiling}.}\label{fig:search}
+\end{figure}
+
+\begin{proof}[Proof of Proposition~\ref{prop:free}]
+Apply Proposition~\ref{prop:short} with $T=5$ to $\Omega_1$ and $\Omega_2$. The search extends over the
+elements with $\norm g^2\le24$, and finds that those which fix a sheet are $\pm1$ or have
+$(\tr g)^2\ge5$.
+\end{proof}
+
+\section{The surfaces are not isometric}\label{sec:noniso}
+
+\subsection{A double cover of the first surface}
+
+\begin{definition}\label{def:double}
+Let $\widehat\Omega_1=\Omega_1\times\F_2$, and let $x$ and $y$ act on $\widehat\Omega_1$ by
+\[
+(\omega,\epsilon)\cdot x=(\omega\cdot x,\ \epsilon+\alpha(\omega)),\qquad
+(\omega,\epsilon)\cdot y=(\omega\cdot y,\ \epsilon+\beta(\omega)),
+\]
+where $\alpha$ and $\beta$ are the functions with values in $\F_2$ which are $1$ exactly on
+\begin{align*}
+\alpha:&\quad\{24,\,31,\,35,\,38\},\\
+\beta:&\quad\{4,\,14,\,16,\,23,\,34,\,35,\,40,\,42,\,43,\,45,\,46,\,47\}.
+\end{align*}
+\end{definition}
+
+On $\widehat\Omega_1$ the permutations $x^2$, $y^4$ and $(xy)^6$ are again trivial, so $\Delta$ acts.
+The projection to $\Omega_1$ and the exchange of the two values of $\epsilon$ commute with the action.
+If $\gamma\in\Gamma_1$, then
+\[
+(0,0)\cdot\gamma=(0,\theta(\gamma))
+\]
+for some $\theta(\gamma)\in\F_2$, and $\theta\colon\Gamma_1\to\F_2$ is a homomorphism (which we also
+pull back to the stabilizer of $0$ in $G$).
+
+\begin{proposition}\label{prop:long}
+If $g\in G$ fixes a point of $\widehat\Omega_1$, then $g=\pm1$ or $\abs{\tr g}\ge10$.
+\end{proposition}
+
+\begin{proof}
+Apply Proposition~\ref{prop:short} with $T=100$ to $\widehat\Omega_1$. The search extends over the
+elements with $\norm g^2\le784$, and finds that those which fix a point of $\widehat\Omega_1$ are
+$\pm1$ or have $(\tr g)^2\ge100$.
+\end{proof}
+
+The search covers $4722$ elements up to sign, and among those which fix a point the value
+$(\tr g)^2=100$ occurs, so the bound $10$ is attained.
+
+Thus the nontrivial elements in the kernel of $\theta$ have traces of absolute value at least $10$.
+
+\paragraph{The double cover.}
+In geometric terms, the double cover of $X_1$ defined by $\theta$ has no closed geodesics shorter than
+$2\arccosh5$, because a closed geodesic of length $\ell$ belongs to elements with
+$\abs{\tr g}=2\cosh(\ell/2)$. The left part of Figure~\ref{fig:noniso} describes this double cover by
+gluing.
+
+\begin{figure}[t]
+\centering
+\begin{minipage}[t]{.49\textwidth}\centering\input{figures/fig_double}\end{minipage}\hfill
+\begin{minipage}[t]{.49\textwidth}\centering\input{figures/fig_curves}\end{minipage}
+\caption{Left: the double cover of $X_1$. Take two copies of the polygon of
+$X_1$ in Figure~\ref{fig:surfaces}. The sides $21$ and $29$ (blue) are glued within each copy, and
+every other side (copper) is glued to its partner in the other copy. Hence $\theta(\gamma)$ is the
+parity of the number of copper sides which a loop $\gamma$ crosses, away from the vertices, and it is
+odd for every closed geodesic of $X_1$ shorter than $2\arccosh5$. Right: the closed geodesics of $X_2$
+which belong to $u$, $v$ and $uv$, in the polygon of Figure~\ref{fig:surfaces}. The first two are
+diagonals of quadrilaterals and have length $2\arccosh\sqrt3$. The third has length $2\arccosh4$ and
+appears in two pieces, one of them very short in the picture, at the far left.}\label{fig:noniso}
+\end{figure}
+
+\subsection{Three elements of the second group}
+
+\begin{lemma}\label{lem:uv}
+Let $u=xyxy^3xyxy^2x$ and $v=xy^3xyxy^3$ in $G$. Both fix the sheet $22$ of $\Omega_2$, and
+\[
+(\tr u)^2=12,\qquad(\tr v)^2=12,\qquad(\tr uv)^2=64.
+\]
+\end{lemma}
+
+\begin{proof}
+This is a direct computation with Table~\ref{tab:perms} and with the coordinates of
+Lemma~\ref{lem:coords}.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proposition}\label{prop:notisometric}
+$X_1$ and $X_2$ are not isometric.
+\end{proposition}
+
+\begin{proof}
+Suppose that $F\colon X_2\to X_1$ is an isometry.
+
+\textbf{Step~1: lifting.} Since $\HH$ is simply connected and $\HH\to X_i$ is a covering and a local
+isometry, $F$ lifts to an isometry of $\HH$:
+\[
+\begin{tikzcd}[column sep=large,row sep=normal]
+\HH\arrow[r,"k"]\arrow[d]&\HH\arrow[d]\\
+X_2\arrow[r,"F"]&X_1
+\end{tikzcd}
+\]
+The isometries of $\HH$, including those which reverse the orientation, form the group $\PGL_2(\R)$, so
+the lift is given by a matrix $k\in\GL_2(\R)$. It carries $\Gamma_2$ into $\Gamma_1$ by conjugation.
+
+\textbf{Step~2: three elements of $\Gamma_1$.} Hence there are $a,b\in G$ which fix the sheet $0$ of
+$\Omega_1$ and satisfy
+\[
+a=\pm kuk^{-1},\qquad b=\pm kvk^{-1},\qquad ab=\pm kuvk^{-1}.
+\]
+By Lemma~\ref{lem:uv} the squares of the traces of $a$, $b$ and $ab$ are $12$, $12$ and $64$.
+
+\textbf{Step~3: contradiction.} These numbers lie strictly between $4$ and $100$. So by
+Proposition~\ref{prop:long} none of the three elements fixes the point $(0,0)$ of $\widehat\Omega_1$.
+This means that
+\[
+\theta(a)=\theta(b)=\theta(ab)=1,
+\]
+which contradicts $\theta(ab)=\theta(a)+\theta(b)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Combine Propositions~\ref{prop:genus}, \ref{prop:isospectral} and~\ref{prop:notisometric}.
+\end{proof}
+
+\paragraph{The geometric reason.}
+The three closed geodesics of $X_2$ which belong to $u$, $v$ and $uv$ are simple and disjoint, and they
+bound a pair of pants; see the right part of Figure~\ref{fig:noniso}. So their classes in
+$H_1(X_2;\F_2)$ add up to $0$, and a double cover of $X_2$ cannot unwrap all three of them: at least
+one lifts to a closed geodesic of the same length, which is shorter than $2\arccosh5$.
+
+\begin{remark}\label{rem:more}
+The argument shows more. No isometry of $\HH$ conjugates $\Gamma_2$ into the stabilizer of any sheet of
+$\Omega_1$, and the property ``some subgroup of index $2$ has no nontrivial element with
+$\abs{\tr g}<10$'' holds for $\pi_1(X_1)$ and fails for $\pi_1(X_2)$. The length spectrum is determined
+by the Laplace spectrum~\cite[Section~5]{Bu86}, so the difference cannot be seen in the lengths of the
+closed geodesics of $X_1$ and $X_2$ themselves. It appears in the lengths on their double covers.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+With Theorem~\ref{thm:main} and the examples of~\cite{Bu86,BT}, nonisometric isospectral hyperbolic
+surfaces exist in every genus from $3$ on.
+
+\begin{problem}
+Are there two closed hyperbolic surfaces of genus $2$ which are isospectral and not isometric?
+\end{problem}
+
+Buser~\cite[p.~332]{Bu} conjectures that the answer is no. For variable curvature such surfaces
+exist~\cite{BK}.
+
+\begin{problem}
+Does the set of surfaces of genus $3$ which are not determined by their spectrum have positive
+dimension in Teichm\"uller space?
+\end{problem}
+
+Buser~\cite[Theorem~12.5.1]{Bu} proves this in every genus from $4$ on. The present
+construction does not answer this, since $\Delta$ has no deformations.
+
+\begin{problem}
+Determine all pairs of nonisometric isospectral hyperbolic surfaces of genus $3$ which arise
+from Theorem~\ref{thm:sunada}.
+\end{problem}
+
+\bigskip
+\noindent The author acknowledges the use of AI in this work.
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{2pt}
+
+\bibitem{BK} D.~Barden and H.~Kang, \emph{Isospectral surfaces of genus two and three}, Math.\ Proc.\
+Cambridge Philos.\ Soc.\ 153 (2012), 99--110;
+\href{https://doi.org/10.1017/S0305004112000126}{doi:10.1017/S0305004112000126},
+\href{https://arxiv.org/abs/math/0512519}{arXiv:math/0512519}.
+
+\bibitem{Bea} A.~F.~Beardon, \emph{The Geometry of Discrete Groups}, Graduate Texts in Mathematics 91,
+Springer, New York, 1983; \href{https://doi.org/10.1007/978-1-4612-1146-4}{doi:10.1007/978-1-4612-1146-4}.
+
+\bibitem{Be} P.~B\'erard, \emph{Vari\'et\'es riemanniennes isospectrales non isom\'etriques},
+S\'eminaire Bourbaki 1988--1989, expos\'e 705, Ast\'erisque 177--178 (1989), 127--154;
+\href{https://www.numdam.org/item/SB_1988-1989__31__127_0}{Numdam}.
+
+\bibitem{BT} R.~Brooks and R.~Tse, \emph{Isospectral surfaces of small genus},
+\href{https://doi.org/10.1017/S0027763000002518}{Nagoya Math.~J.\ 107 (1987), 13--24}; correction,
+\href{https://doi.org/10.1017/s0027763000001860}{117 (1990), 227}.
+
+\bibitem{Bu} P.~Buser, \emph{Geometry and Spectra of Compact Riemann Surfaces}, Progress in
+Mathematics 106, Birkh\"auser, Boston, 1992; reprinted in Modern Birkh\"auser Classics, 2010,
+\href{https://doi.org/10.1007/978-0-8176-4992-0}{doi:10.1007/978-0-8176-4992-0}.
+
+\bibitem{Bu86} P.~Buser, \emph{Isospectral Riemann surfaces}, Ann.\ Inst.\ Fourier 36 (1986), no.~2,
+167--192; \href{https://doi.org/10.5802/aif.1054}{doi:10.5802/aif.1054}.
+
+\bibitem{LL} E.~A.~Lauret and B.~Linowitz, \emph{The spectral geometry of hyperbolic and spherical
+manifolds: analogies and open problems}, New York J.~Math.\ 30 (2024), 682--721;
+\href{https://arxiv.org/abs/2305.10950}{arXiv:2305.10950}.
+
+\bibitem{Ma} The mathlib community, \emph{Mathlib}, a library of mathematics for Lean~4,
+\href{https://github.com/leanprover-community/mathlib4}{GitHub repository}.
+
+\bibitem{Su} T.~Sunada, \emph{Riemannian coverings and isospectral manifolds}, Ann.\ of Math.\ 121
+(1985), 169--186; \href{https://doi.org/10.2307/1971195}{doi:10.2307/1971195}.
+
+\bibitem{TC} The Tau Ceti contributors, \emph{TauCeti}, a library of mathematics for Lean~4,
+\href{https://github.com/TauCetiProject/TauCeti}{GitHub repository}.
+
+\bibitem{Vi78} M.-F.~Vign\'eras, \emph{Exemples de sous-groupes discrets non conjugu\'es de
+$\mathrm{PSL}(2,\mathbf R)$ qui ont m\^eme fonction z\^eta de Selberg}, C.~R.\ Acad.\ Sci.\ Paris
+S\'er.~A--B 287 (1978), no.~2, A47--A49.
+
+\bibitem{Vi} M.-F.~Vign\'eras, \emph{Vari\'et\'es riemanniennes isospectrales et non isom\'etriques},
+Ann.\ of Math.\ 112 (1980), 21--32;
+\href{https://doi.org/10.2307/1971319}{doi:10.2307/1971319}.
+
+\end{thebibliography}
+
+\end{document}

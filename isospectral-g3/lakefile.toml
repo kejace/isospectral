@@ -1,0 +1,26 @@
+# Two isospectral, non-isometric closed hyperbolic surfaces of genus 3.
+# TauCeti is pinned to the same revision as in isospectral-core.
+name = "isospectral_g3"
+version = "0.1.0"
+defaultTargets = ["IsospectralG3", "Challenge", "Solution"]
+
+[[require]]
+name = "TauCeti"
+git = "https://github.com/TauCetiProject/TauCeti"
+rev = "c1b405a572ca8a5533de0e2396d51c61330b9871"
+
+[[require]]
+name = "isospectral_core"
+git = "https://github.com/kejace/isospectral-core.git"
+rev = "a2abf32e2e799dd96eb99cc7d08c6bc0f6965f9e"
+
+[[lean_lib]]
+name = "IsospectralG3"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
