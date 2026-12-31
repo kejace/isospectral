@@ -44,7 +44,7 @@
 
 \title{Isospectral hyperbolic surfaces of genus three}
 \author{Kristoffer Josefsson}
-\date{30 December 2026\\ {\small commit \gitrev}}
+\date{31 December 2026\\ {\small commit \gitrev}}
 
 \begin{document}
 \maketitle
@@ -84,8 +84,11 @@ closed orientable hyperbolic surface is at least $2$. Buser~\cite[Theorem~1.2]{B
 genus $5$ and every genus from $7$ on, and Brooks and Tse~\cite{BT} obtained genus $4$ and $6$.
 Buser's book~\cite[Chapter~12]{Bu} treats every genus from $4$ on, conjectures that there are no
 examples of genus $2$, and leaves genus $3$ open~\cite[p.~332]{Bu}.
-B\'erard~\cite[Section~IV and Section~VIII, Problem~3]{Be} also asks for examples of genus $2$ and $3$, and the
-survey of Lauret and Linowitz~\cite{LL} records that none are known. Here we settle genus $3$.
+B\'erard~\cite[Section~IV and Section~VIII, Problem~3]{Be} also asks for examples of genus $2$ and $3$.
+Linowitz and Voight~\cite[Theorem~B]{LV} show that the smallest genus which occurs for a certain class
+of arithmetic groups without torsion is $6$. They do not know of a pair of genus $3$, and they have
+reason to believe that there is none of genus $2$~\cite[Remark~3.9]{LV}. The survey of Lauret and
+Linowitz~\cite{LL} also records that no pairs of genus $2$ or $3$ are known. Here we settle genus $3$.
 
 \begin{theorem}\label{thm:main}
 There are two closed orientable hyperbolic surfaces $X_1$ and $X_2$ of genus $3$ which are
@@ -137,7 +140,9 @@ Theorem~\ref{thm:main} does not use them.
 \paragraph{Relation to earlier work.}
 The isospectral surfaces of genus two and three of Barden and Kang~\cite{BK} have variable curvature.
 Brooks and Tse~\cite{BT} also describe a pair of genus $3$; as they point out, its members are
-isometric if the curvature is constant.
+isometric if the curvature is constant. By contrast, Klein's quartic, a hyperbolic surface of
+genus $3$, is determined by its spectrum according to a recent preprint of Katz and
+McReynolds~\cite[Corollary~1.4]{KM}.
 
 \section{The triangle group}\label{sec:group}
 
@@ -733,9 +738,18 @@ Mathematics 106, Birkh\"auser, Boston, 1992; reprinted in Modern Birkh\"auser Cl
 \bibitem{Bu86} P.~Buser, \emph{Isospectral Riemann surfaces}, Ann.\ Inst.\ Fourier 36 (1986), no.~2,
 167--192; \href{https://doi.org/10.5802/aif.1054}{doi:10.5802/aif.1054}.
 
+\bibitem{KM} J.~Katz and D.~B.~McReynolds, \emph{Isospectral congruence manifolds, spectral rigidity,
+and a converse to Vign\'eras}, preprint, 2026;
+\href{https://arxiv.org/abs/2610.39874}{arXiv:2610.39874}.
+
 \bibitem{LL} E.~A.~Lauret and B.~Linowitz, \emph{The spectral geometry of hyperbolic and spherical
 manifolds: analogies and open problems}, New York J.~Math.\ 30 (2024), 682--721;
 \href{https://arxiv.org/abs/2305.10950}{arXiv:2305.10950}.
+
+\bibitem{LV} B.~Linowitz and J.~Voight, \emph{Small isospectral and nonisometric orbifolds of
+dimension $2$ and $3$}, Math.\ Z.\ 281 (2015), 523--569;
+\href{https://doi.org/10.1007/s00209-015-1500-1}{doi:10.1007/s00209-015-1500-1},
+\href{https://arxiv.org/abs/1408.2001}{arXiv:1408.2001}.
 
 \bibitem{Ma} The mathlib community, \emph{Mathlib}, a library of mathematics for Lean~4,
 \href{https://github.com/leanprover-community/mathlib4}{GitHub repository}.

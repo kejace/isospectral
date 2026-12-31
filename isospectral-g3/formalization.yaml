@@ -120,6 +120,16 @@ sources:
     relationship: "background"
     note: "Recent survey noting that no closed hyperbolic isospectral non-isometric pairs were known in genus 2 or 3."
     author_endorsement: "not-contacted"
+  - title: "Small isospectral and nonisometric orbifolds of dimension 2 and 3"
+    authors:
+      - "Benjamin Linowitz"
+      - "John Voight"
+    id: "arXiv:1408.2001"
+    type: "paper"
+    location: "Math. Z. 281 (2015), 523-569, Theorem B and Remark 3.9"
+    relationship: "background"
+    note: "States that no isospectral non-isometric pair of hyperbolic surfaces of genus 3 was known to the authors."
+    author_endorsement: "not-contacted"
 
 related_formalizations: []
 
