@@ -160,7 +160,7 @@ automation:
         - "gpt-6-astra"
         - "gemini-4-neon"
       framework: "aimax / Lean 4.37"
-      tool_setup: "Lean 4 v4.37.0-rc1 with Mathlib, TauCeti (rev c1b405a572ca8a5533de0e2396d51c61330b9871), and kejace/isospectral-core (rev a2abf32e2e799dd96eb99cc7d08c6bc0f6965f9e)"
+      tool_setup: "Lean 4 v4.37.0-rc1 with Mathlib, TauCeti (rev 79495949403d3364e5683261eab326029b24eeea), and kejace/isospectral-core (rev a8499e9634bfd89be5c2763b4b009525a2f9dd54)"
       cost:
         wall_time: "Multi-session research search, Lean formalization, and cross-family adversarial audit"
         spend_usd: "subscription quota"
